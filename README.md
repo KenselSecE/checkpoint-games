@@ -35,7 +35,7 @@ The project follows **Category 1: E-Commerce Platform** from the course framewor
 
 | Developer | Main contributions |
 |---|---|
-| **Kensel** | Repository and project setup · domain model (entities, enums, repositories) · `ProductService` · sample data · product create/edit forms with validation · product detail page · Spring Security configuration · registration and `UserDetails` · user roles · admin panel |
+| **Kensel Sepulveda** | Repository and project setup · domain model (entities, enums, repositories) · `ProductService` · sample data · product create/edit forms with validation · product detail page · Spring Security configuration · registration and `UserDetails` · user roles · admin panel |
 | **Christian Kiyimba** | Shared Thymeleaf layout fragments (head, navbar, footer) · role-aware navbar using `sec:authorize` · Home, About and Info pages with `HomeController` · styled login, register and access-denied pages · profile page with `ProfileController` · product catalog list view |
 
 ##  Tech Stack
