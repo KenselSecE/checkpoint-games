@@ -1,0 +1,22 @@
+services:
+  postgres:
+  container_name: distribution-postgres
+  image: postgres:16
+  environment:
+    POSTGRES_DB = distribution_qa
+    POSTGRES_USER = distribution
+    POSTGRES_PASSWORD = distribution_pass
+  ports:
+    - "5432:5432"
+  volumes:
+    - distribution-pgdata:/var/lib/postgresql/data
+  restart:
+    unless-stopped
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -U distribution -d distribution_qa"]
+    interval: 10s
+    timeout: 5s
+    retries: 5
+
+volumes:
+  distribution-pgdata:
