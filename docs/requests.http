@@ -1,0 +1,2 @@
+GET https://localhost:8081/api/centres
+Authorization: Basic api-client ApiClient123!
