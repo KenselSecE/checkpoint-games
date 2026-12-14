@@ -1,2 +1,144 @@
-GET https://localhost:8081/api/centres
+<-- Centres -->
+###
+# Lists all centres(expect Error: 200)
+GET http://localhost:8081/api/centres
 Authorization: Basic api-client ApiClient123!
+
+###
+# Gets centre by 1(expect Error: 200)
+GET http://localhost:8081/api/centres/1
+Authorization: Basic api-client ApiClient123!
+
+###
+# Gets centre by 999 which does not exist(expect Error: 404)
+GET http://localhost:8081/api/centres/999
+Authorization: Basic api-client ApiClient123!
+
+###
+# Creates a new centre(expect Error: 201)
+POST http://localhost:8081/api/centres
+Authorization: Basic api-client ApiClient123!
+Content-Type: application/json
+
+{
+    "name": "Toronto Central Hub",
+    "city": "Toronto",
+    "province": "Ontario",
+    "address": "100 King St W",
+    "capacity": 5000,
+    "active": true
+}
+
+###
+# Creates a new centre(expect Error: 409)
+POST http://localhost:8081/api/centres
+Authorization: Basic api-client ApiClient123!
+Content-Type: application/json
+
+{
+    "name": "Toronto Central Hub",
+    "city": "Toronto",
+    "province": "Ontario",
+    "address": "100 King St W",
+    "capacity": 5000,
+    "active": true
+}
+
+###
+# Creates the centre(expect Error: 400)
+POST http://localhost:8081/api/centres
+Authorization: Basic api-client ApiClient123!
+Content-Type: application/json
+
+{
+    "name": "",
+    "city": "Ottawa",
+    "province": "Ontario",
+    "address": "200 Elgin St",
+    "capacity": -5,
+    "active": true
+}
+
+###
+# Updates the first centre(expect Error: 200)
+PUT http://localhost:8081/api/centres/1
+Authorization: Basic api-client ApiClient123!
+Content-Type: application/json
+
+{
+    "name": "Toronto Central Hub",
+    "city": "Mississauga",
+    "province": "Ontario",
+    "address": "100 King St W",
+    "capacity": 6000,
+    "active": true
+}
+
+###
+# Deletes centre 1(expect Error: 204)
+DELETE http://localhost:8081/api/centres/1
+Authorization: Basic api-client ApiClient123!
+
+###
+# Searches centres by city, province, active and minCapacity(expect Error: 200)
+GET http://localhost:8081/api/centres/search?
+city=Toronto&province=Ontario&active=true&minCapacity=1000
+Authorization: Basic api-client ApiClient123!
+
+<-- Inventory -->
+###
+# Lists all inventories(expect Error: 200)
+GET http://localhost:8081/api/inventory
+Authorization: Basic api-client ApiClient123!
+
+###
+# Gets inventory for product 1(expect Error: 200)
+GET http://localhost:8081/api/inventory/product/1
+Authorization: Basic api-client ApiClient123!
+
+###
+# Creates the inventory entry(expect Error: 201)
+POST http://localhost:8081/api/inventory
+Authorization: Basic api-client ApiClient123!
+Content-Type: application/json
+
+{"productId": 1, "centreId": 1, "quantity": 50}
+
+###
+# Updates the first inventory to quantity 80(expect Error: 200)
+PUT http://localhost:8081/api/inventory/1
+Authorization: Basic api-client ApiClient123!
+Content-Type: application/json
+
+{"productId": 1, "centreId": 1, "quantity": 80}
+
+###
+# Create inventory with negative quantity(expect Error: 400)
+POST http://localhost:8081/api/inventory
+Authorization: Basic api-client ApiClient123!
+Content-Type: application/json
+
+{"productId": 1, "centreId": 1, "quantity": -5}
+
+###
+# Creates the inventory with the quantity above the centre's capacity(expect Error: 409)
+POST http://localhost:8081/api/inventory
+Authorization: Basic api-client ApiClient123!
+Content-Type: application/json
+
+{"productId": 1, "centreId": 1, "quantity": 999999}
+
+###
+# Updates inventory 1 to quantity 80(expect 200)
+DELETE http://localhost:8081/api/inventory/1
+Authorization: Basic api-client ApiClient123!
+
+<-- Security -->
+###
+# List the centres without authorization(expect Error: 401)
+GET http://localhost:8081/api/centres
+
+###
+# List the centres with an invalid password(expect Error: 401)
+GET http://localhost:8081/api/centres
+Authorization: Basic api-client InvalidPassword
