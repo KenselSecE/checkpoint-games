@@ -176,4 +176,4 @@ src/main/resources
 | **Assignment 0**: Planning, domain model, wireframes | ✅ Done |
 | **Deliverable 1**: Spring Web, Thymeleaf and JPA | ✅ Done |
 | **Deliverable 2**: Security and User Management | ✅ Done |
-| **Deliverable 3**: Microservices and Advanced Features | ⏳ Not started |
+| **Deliverable 3**: Microservices and Advanced Features | ✅ Done |
